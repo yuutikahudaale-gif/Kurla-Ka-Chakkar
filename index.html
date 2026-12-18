@@ -57,6 +57,16 @@ button{font-family:"Press Start 2P","Courier New",monospace;font-size:clamp(9px,
 #pzbtn{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(clamp(64px,19vh,108px) + 28px + env(safe-area-inset-bottom,0px));width:clamp(38px,10vh,54px);aspect-ratio:1;font-size:clamp(12px,3vh,18px);opacity:.85}
 @media (orientation:portrait) and (max-width:700px){.touch #rot{display:flex;position:fixed;inset:0;z-index:99;background:var(--bg);color:var(--ink);align-items:center;justify-content:center;text-align:center;padding:24px;font-size:16px;line-height:1.6;flex-direction:column;gap:12px}}
 #start .k.done{outline:2px solid #c9a24a;outline-offset:1px}
+/* ===== JOYSTICK OPTION ON LAPTOP / DESKTOP (same on-screen joystick, E and pause buttons the touch UI uses) ===== */
+.joy #touch{display:block}.joy #bar{display:none}
+.joy #pa{bottom:auto!important;left:50%!important;top:40px!important;transform:translateX(-50%);max-width:34%}
+.joy #prompt{bottom:8px;max-width:50%}.joy #dban{bottom:12px;max-width:44%}.joy #mis{max-width:36%;max-height:38%;overflow:auto}
+#ctl{display:none;position:fixed;inset:0;z-index:60;gap:clamp(10px,2vw,20px);background:#f3ecdb}
+#ctl h1{font-size:clamp(13px,2.6vw,26px);line-height:1.4;color:#b5614a}
+#ctl .btns{display:flex;flex-direction:column;gap:12px;width:min(100%,26em)}
+#ctl .btns button{display:flex;flex-direction:column;gap:6px;align-items:center;padding:12px 16px;line-height:1.3}
+#ctl .btns button small{font-family:"Courier New",monospace;font-size:clamp(9px,1.2vw,13px);font-weight:bold;opacity:.8}
+#ctl .btns button:hover,#ctl .btns button:focus-visible{background:#e3c46f;transform:translateY(-2px)}
 #pick{display:none;overflow:auto}#pickrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;max-width:840px}.pcard{border:2px solid #2e2e33;background:#fbf6e9;color:#2e2e33;padding:6px;text-align:center;cursor:pointer;width:clamp(88px,17.5%,150px);font-size:clamp(8px,1.05vw,12px);line-height:1.3}.pcard canvas{width:100%;height:auto;aspect-ratio:48/60;image-rendering:pixelated;display:block}.pcard span{opacity:.75}.pcard.sel{border-color:#c9a24a;background:#fff8e3;box-shadow:0 0 0 3px #c9a24a}
 .card.mis{font-size:clamp(7px,.95vw,12px)}
 #mis{top:50px;left:8px;max-width:33%;display:none;line-height:1.3;padding:5px 8px}
@@ -203,12 +213,13 @@ button{font-family:"Press Start 2P","Courier New",monospace;font-size:clamp(9px,
 <div class="ov" id="lfail"><h1 class="px" id="lft" style="font-size:clamp(12px,2.4vw,24px)">TIME'S UP!</h1><div id="lfb" style="font-size:clamp(36px,8vw,80px);line-height:1">⏱️</div><div class="tag" id="lfm" style="max-width:36em"></div><div class="tag" id="lfs" style="line-height:1.7"></div><div class="row"><button id="lfr">TRY AGAIN</button><button class="sm" id="lfl">LEVEL SELECT</button></div></div>
 <div class="ov" id="rt"><h1 class="px" style="font-size:clamp(11px,2vw,20px)">🧭 EASY ROUTE FINDER</h1><div class="tag" id="rtsub" style="max-width:40em"></div><div id="rtl"></div><div class="tag" id="rtm" style="max-width:40em;min-height:2.6em"></div><div class="row"><button class="sm" id="rtx">BACK TO GAME</button></div></div>
 <div class="ov" id="shop"></div><div class="ov" id="stkt"></div><div class="ov" id="conc"></div><div class="ov" id="bud"></div><div class="ov" id="cfg"></div>
-<div class="ov" id="pause"><h1 class="px" style="font-size:clamp(16px,3vw,30px)">PAUSED</h1><div class="tag"><span class="kb">Press ESC to resume</span><span class="tonly" style="justify-content:center">Tap anywhere to resume</span></div><div class="row"><button id="pres">▶ RESUME</button><button class="sm" id="plv">🎯 LEVEL SELECT</button></div></div>
+<div class="ov" id="pause"><h1 class="px" style="font-size:clamp(16px,3vw,30px)">PAUSED</h1><div class="tag"><span class="kb">Press ESC to resume</span><span class="tonly" style="justify-content:center">Tap anywhere to resume</span></div><div class="row"><button id="pres">▶ RESUME</button><button class="sm" id="plv">🎯 LEVEL SELECT</button><button class="sm" id="pctl"></button></div></div>
 </div>
 <div class="ov" id="title"><h1 class="px" id="gname">KURLA KA<br>CHAKKAR</h1><div class="sub px">A KURLA STATION ADVENTURE</div><div class="track"></div><canvas id="trainc" width="208" height="22" aria-hidden="true"></canvas><div class="bar"></div></div>
 <div class="ov" id="intro"><h1 class="px">KURLA KA CHAKKAR</h1>
 <div class="blurb">Five commuters. One wildly busy station. Zero chill. Dodge the crowds, buy the right ticket and chase a platform that changes its mind at the last second. Your train will not wait!</div>
 <div class="btns"><button id="i-tut"><small>NEW HERE?</small><b>START TUTORIAL</b></button><button id="i-pick"><small>ALREADY FAMILIAR?</small><b>CHOOSE YOUR CHARACTER</b></button></div></div>
+<div class="ov" id="ctl"><h1 class="px">HOW DO YOU WANT TO MOVE?</h1><div class="tag" style="max-width:34em">Pick the controls you like. You can change this any time from the pause menu.</div><div class="btns"><button id="c-wasd"><small>[1] KEYBOARD</small><b>⌨ WASD KEYS</b></button><button id="c-joy"><small>[2] MOUSE / TRACKPAD</small><b>🕹 ON-SCREEN JOYSTICK</b></button></div></div>
 <div id="rot"><div style="font-size:48px">📱↻</div><div>Please rotate your phone to <b>landscape</b> to play KURLA KA CHAKKAR.</div></div>
 <div id="bar" class="kb"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span><span><kbd>E</kbd> Interact</span><span><kbd>ESC</kbd> Pause</span><span><kbd>M</kbd> Mute</span></div>
 <script>
@@ -263,6 +274,7 @@ function stairSpan(x,y){const k=kindAt(x,y);
 function stairNudge(x,y,s,r=.24){const sp=stairSpan(x,y);if(!sp)return[x,y]; // r a hair above the 0.22 footprint so the player never rests exactly on the tile boundary
  const m=s*1.5,cl=(v,t)=>v+Math.max(-m,Math.min(m,t-v));
  return sp.ax==='y'?[x,cl(y,Math.max(sp.lo+r,Math.min(sp.hi-r,y)))]:[cl(x,Math.max(sp.lo+r,Math.min(sp.hi-r,x))),y]}
+const STK=new Set([4,6,8,14,15,16,17]),stairCtx=(x,y)=>[[0,0],[-.3,-.3],[.3,-.3],[-.3,.3],[.3,.3]].some(([a,b])=>STK.has(kindAt(x+a,y+b)));
 const cz=(x,y,k)=>k===17?[zw(x),zw(x+1),zw(x+1),zw(x)]:k===4||k===16?[zx(x),zx(x+1),zx(x+1),zx(x)]:k===6?[zy(y),zy(y),zy(y+1),zy(y+1)]:k===8?[zE(y),zE(y),zE(y+1),zE(y+1)]:k===14?[zy(y),zy(y),zy(y+1),zy(y+1)]:k===15?[zE(y),zE(y),zE(y+1),zE(y+1)]:k===7?[.5,.5,.5,.5]:k===11?[HH,HH,HH,HH]:k===13?(v=>[v,v,v,v])((x-20)*.5*HH):[0,0,0,0];
 
 // ===== DRAW HELPERS =====
@@ -537,6 +549,32 @@ add(12.7,()=>{const L=LIFTS,z=L.z,d=.36*L.door*(z>1?1:0);
 IPS.push({x:10,y:3.7,z:2,r:1.6,tip:'Lift',lift:'d',LF:LIFTS,msg:'You step into the lift… going down to the Kurla West forecourt.'});
 IPS.push({x:10,y:.3,r:1.3,tip:'Lift',lift:'g',LF:LIFTS,msg:'You step into the lift… going up to the South footbridge.'});
 IPS.push({x:1.5,y:1.5,r:1.2,tip:'Station notice board',msg:'KURLA · Towards CST ← → Towards Kalyan · Mind the gap.'});
+// ===== STATION NOTICE BOARD: a free-standing board at the west end of the Kurla West forecourt, painted in the brick red sampled from the reference photo (#824236) =====
+bk(0,1);bk(1,1);
+(()=>{const Y=1.75,X0=.22,X1=1.88,Z0=.6,Z1=1.85,RED='#824236',RED_D='#712f25',RED_L='#955145',W=X1-X0,H=Z1-Z0;
+ const q=(x0,x1,z0,z1,f,st)=>poly([iso(x0,Y,z1),iso(x1,Y,z1),iso(x1,Y,z0),iso(x0,Y,z0)],f,st);
+ const pu=(u0,u1,v0,v1,f,st)=>q(X0+W*u0,X0+W*u1,Z0+H*v0,Z0+H*v1,f,st);
+ const c=iso(1.05,Y,0);
+ add(3,()=>{
+  // soft shadow on the floor
+  poly([iso(.1,1.6,0),iso(2,1.6,0),iso(2,1.95,0),iso(.1,1.95,0)],'rgba(46,46,51,.18)');
+  // two legs
+  [X0+.06,X1-.06].forEach(x=>{ln(iso(x,Y,0),iso(x,Y,Z0+.1),'#4c4b4a',3)});
+  // dark frame, then the red board itself
+  q(X0-.05,X1+.05,Z0-.06,Z1+.06,'#3c3b3f',OUT);
+  q(X0,X1,Z0,Z1,RED);
+  // horizontal slat lines (the board in the photo has a streaked, slatted face)
+  for(let i=1;i<7;i++){const z=Z0+H*i/7;ln(iso(X0,Y,z),iso(X1,Y,z),RED_D,1);ln(iso(X0,Y,z+.025),iso(X1,Y,z+.025),RED_L,1)}
+  // pinned notices (paper sheets) with tiny text lines
+  [[.08,.44,.52,.9,'#efe6cf'],[.52,.92,.58,.92,'#f6dc8a'],[.1,.38,.12,.44,'#fbf6e9'],[.46,.9,.1,.46,'#cfe3ea']].forEach(([a,b,c2,d,col])=>{
+   pu(a,b,c2,d,col,'rgba(46,46,51,.6)');
+   for(let k=1;k<4;k++){const v=c2+(d-c2)*k/4;ln(iso(X0+W*(a+.04),Y,Z0+H*v),iso(X0+W*(b-.04-(k%2)*.08),Y,Z0+H*v),'rgba(46,46,51,.55)',1)}
+   const pn=iso(X0+W*(a+b)/2,Y,Z0+H*d-.02);ctx.fillStyle='#c0453a';ctx.fillRect(pn[0]-1,pn[1]-1,2,2)});
+  // small roof lip on top
+  poly([iso(X0-.1,Y-.14,Z1+.14),iso(X1+.1,Y-.14,Z1+.14),iso(X1+.1,Y+.1,Z1+.07),iso(X0-.1,Y+.1,Z1+.07)],RED_D,OUT);
+  const p=iso(1.05,Y,Z1+.2);board(p[0],p[1]-14,'NOTICE BOARD',RED_L)
+ },1,1,[c[0]-34,c[1]-70,c[0]+34,c[1]]);
+})();
 // shoe-polish man: sits on a stool on a mat, supplies spread around him
 (()=>{const px=15.1,py=19.4,Y=17.7;bk(15,19);
  add(-500,()=>{poly([iso(13.9,1+Y),iso(16.3,1+Y),iso(16.3,2.6+Y),iso(13.9,2.6+Y)],'#a8694f',OUT);poly([iso(14.1,1.2+Y),iso(16.1,1.2+Y),iso(16.1,2.4+Y),iso(14.1,2.4+Y)],'#c9a24a');
@@ -730,7 +768,7 @@ walker([[24,19.3],[34,19.4],[27,19.5]],{dog:1,sp:.9});
 [[17,3.5,'down'],[30,3.5,'up'],[30,6.5,'down'],[8,10.5,'up'],[28,13.5,'down'],[8,13.5,'up'],[16,6.5,'down']].forEach(([x,y,d],i)=>ents.push({x,y,dir:d,fr:0,phone:i%2===0,bag:i%3===0,pal:PAL[(i+1)%PAL.length]}));
 
 // ===== PLAYER, INPUT, UPDATE =====
-const pl={x:7.5,y:.6,z:0,zt:0,dir:'down',fr:0,t:0,moving:false,me:1,pal:{shirt:'#b5614a',pants:'#3f4452',hair:'#2e2e33',skin:'#e0b48f'},bag:1};
+const pl={x:12,y:1.6,z:0,zt:0,dir:'down',fr:0,t:0,moving:false,me:1,pal:{shirt:'#b5614a',pants:'#3f4452',hair:'#2e2e33',skin:'#e0b48f'},bag:1};
 // ===== TICKETING FOCUS: while the counter challenge is active the station fades out; once it is done and the player heads for the station, the hall fades instead =====
 const tix={s:'idle',sA:1,hA:1,fz:0,th:0,ca:0}; // fz = focus view amount (0 normal, 1 camera turned to face the counters) // s: idle | active | done ; sA = station opacity, hA = hall opacity
 const OBJ=document.getElementById('obj');
@@ -768,8 +806,26 @@ function update(dt){{const near=kindAt(pl.x,pl.y)===17||(pl.z<1.9&&pl.x>3.5&&pl.
  liftTick(LIFT,dt);liftTick(LIFTW,dt);liftTick(LIFTS,dt);
  const ix=(keys.d|0)-(keys.a|0),iy=(keys.s|0)-(keys.w|0);let gx=ix+iy,gy=-ix+iy;if(CUR===2&&LV.on&&EN.rest>0&&(ix||iy))EN.rest=0;const len=(pl.ride||BD.on||BD.hide||(CUR===2&&LV.on&&EN.rest>0))?0:Math.hypot(gx,gy);pl.moving=len>0||(pl.ride&&pl.moving)||BD.walk;
  if(!len)tix.ca=tix.th;{const c=Math.cos(tix.ca),sn=Math.sin(tix.ca),a=gx*c+gy*sn,b=-gx*sn+gy*c;gx=a;gy=b} // WASD follows the camera angle (held while a key stays down)
- if(len){gx/=len;gy/=len;const s=3.3*dt*(CR.on?CR.drag:1)*(CUR===2&&LV.on?enSpd():1);const tryMove=(nx,ny)=>{const[fx,fy]=stairNudge(nx,ny,s);if(free(fx,fy,pl.zt)&&!(CUR===4&&abStairBlock(fx,fy))){pl.x=fx;pl.y=fy}};
-  const ox=pl.x,oy=pl.y;tryMove(pl.x+gx*s,pl.y);tryMove(pl.x,pl.y+gy*s);if(CUR===2&&LV.on)enDrain(Math.hypot(pl.x-ox,pl.y-oy));
+ if(len){gx/=len;gy/=len;const s=3.3*dt*(CR.on?CR.drag:1)*(CUR===2&&LV.on?enSpd():1);const lat={x:0,y:0},mv={x:0,y:0};
+  const tryMove=(nx,ny,ax)=>{const ok=(a,b)=>free(a,b,pl.zt)&&!(CUR===4&&abStairBlock(a,b));
+   // a sideways correction made earlier this frame wins over a push in the opposite direction, otherwise the two cancel out and the player hovers.
+   // This has to happen BEFORE the stair nudge is computed (the nudge is derived from nx,ny), otherwise the cancel has no effect.
+   if(ax==='y'&&lat.y&&Math.sign(ny-pl.y)===-lat.y)ny=pl.y;
+   if(ax==='x'&&lat.x&&Math.sign(nx-pl.x)===-lat.x)nx=pl.x;
+   const[fx,fy]=stairNudge(nx,ny,s);
+   if(ok(fx,fy)){mv[ax]=Math.sign(ax==='x'?fx-pl.x:fy-pl.y)||0;pl.x=fx;pl.y=fy;return}
+   // corner correction: the stair lanes are one tile wide, so a move that is blocked only because the body is a little off-centre
+   // slides the player sideways into the lane instead of leaving them stuck on the side of the staircase
+   if(!stairCtx(fx,fy)&&!stairCtx(pl.x,pl.y))return;
+   const o=ax==='x'?'y':'x',oi=o==='x'?gx:gy; // o = the other axis, oi = the direction the player is pushing on it
+   for(let d=.04;d<=.36;d+=.04)for(const sg of[1,-1]){
+    // never undo progress the other axis already made this frame. Without this, holding a single (diagonal) key at a stair mouth made the
+    // x-step slide the player back out again every frame, so they hovered at the edge of the staircase instead of walking in.
+    if(mv[o]&&sg*oi<0)continue;
+    const a=ax==='x'?fx:fx+sg*d,b=ax==='x'?fy+sg*d:fy;
+    if(ok(a,b)){const st=sg*Math.min(d,s*1.5),px=ax==='x'?pl.x:pl.x+st,py=ax==='x'?pl.y+st:pl.y;if(ok(px,py)){pl.x=px;pl.y=py;lat[o]=sg}return}}};
+  lat.x=lat.y=0;
+  const ox=pl.x,oy=pl.y;tryMove(pl.x+gx*s,pl.y,'x');tryMove(pl.x,pl.y+gy*s,'y');if(CUR===2&&LV.on)enDrain(Math.hypot(pl.x-ox,pl.y-oy));
   pl.dir=iy<0?'up':iy>0?'down':ix<0?'left':'right';pl.t+=dt;pl.fr=Math.floor(pl.t*9)}
  {const ek=kindAt(pl.x,pl.y);if((ek===14||ek===15)&&!pl.ride&&!BD.on&&!pl.moving0){const ny=pl.y+.9*dt*(ek===14?1:-1)*(escDown(pl.x,pl.y)?-1:1);if(free(pl.x,ny,pl.zt))pl.y=ny}} // escalators carry whoever stands on them
  {if(kindAt(pl.x,pl.y)===17&&!pl.ride&&!BD.on){const nx=pl.x+.9*dt;if(free(nx,pl.y,pl.zt))pl.x=nx}}
@@ -781,7 +837,7 @@ function update(dt){{const near=kindAt(pl.x,pl.y)===17||(pl.z<1.9&&pl.x>3.5&&pl.
   e.x+=dx/dist*e.sp*dt;e.y+=dy/dist*e.sp*dt;e.moving=true;e.t+=dt;e.fr=Math.floor(e.t*7);
   const sx=dx-dy,sy=dx+dy;e.dir=Math.abs(sx)>Math.abs(sy)?(sx>0?'right':'left'):(sy>0?'down':'up')});
  near=null;for(const p of IPS)if((!p.eld||(CUR===2&&LV.on))&&Math.hypot(p.x-pl.x,p.y-pl.y)<p.r&&Math.abs((p.z||0)-pl.z)<1){near=p;break}
- PR.style.display=near?'block':'none';if(near)PR.textContent=(TOUCH?'Tap E':'Press E')+' to interact · '+near.tip;
+ PR.style.display=near?'block':'none';if(near)PR.textContent=(TOUCH||JOY?'Tap E':'Press E')+' to interact · '+near.tip;
  if(toastT>0){toastT-=dt;if(toastT<=0)TO.style.display='none'}
  if(toastT<=0&&Q.length){TO.textContent=Q.shift();TO.style.display='block';toastT=2.4;if(CUR===4)abSpeak(TO.textContent)}
  {const nm=(BD.on||BD.hide)&&BD.p?locName(BD.p.x,BD.p.y,0):locName(pl.x,pl.y,pl.z);L.textContent=nm;if(LV.on){if(!BD.on)LV.t+=dt;if(nm!==LV.zn){LV.zn=nm;lvZone(nm)}if(!BD.on)lvTick(dt)}}
@@ -1000,7 +1056,7 @@ const PRICE={chips:10,tea:15};
 const POS={notice:[1.5,1.5,0],cst:[5.5,4.4,0],kalyan:[36.5,4.4,0],counter:[30.5,-2.65,0],chips:[5.5,2.9,0],tea:[14.5,2.9,0],shoe:[15.1,20.6,0],wash:[35.5,19.8,0],
  pf1:[6.2,4.4,0],pf1a2:[6.2,7.4,0],pf34:[6.2,9.4,0],pf56:[6.2,12.4,0],board:[30,13.4,0],lift:[21.2,16.2,2],aband:[17.5,17.7,0],green:[9,18.6,0]};
 const ZPOS={'Outside Kurla West':[18,-2.5,0],'Station road':[18,-5.5,0],'Kurla East':[17.4,18.8,0],'Central footbridge':[20.5,9,2],'South footbridge':[9.5,9,2],'Skywalk':[15,16.5,2],'Staircase':[20.5,1.5,0]};
-const PPOS={west:[7.5,.8,0],east:[17.4,18.8,0],ticket:[26.5,19.7,0],chips:POS.chips,tea:POS.tea,shoe:POS.shoe,wash:POS.wash,stairs:ZPOS.Staircase,fob:ZPOS['Central footbridge'],fob2:ZPOS['South footbridge'],sky:ZPOS.Skywalk,lift:POS.lift,
+const PPOS={west:[12,1.7,0],east:[17.4,18.8,0],ticket:[26.5,19.7,0],chips:POS.chips,tea:POS.tea,shoe:POS.shoe,wash:POS.wash,stairs:ZPOS.Staircase,fob:ZPOS['Central footbridge'],fob2:ZPOS['South footbridge'],sky:ZPOS.Skywalk,lift:POS.lift,
  p1:[12,3.5,0],p1a2:[12,6.5,0],p34:[12,9.5,0],p56:[12,12.5,0],aband:POS.aband,green:POS.green,hall:[28,-3,0],atvm:[24,-2.65,0],rail:[37.5,2.75,0]};
 const ZP={'Kurla West':'west','Kurla East':'east','Staircase':'stairs','Central footbridge':'fob','South footbridge':'fob2','Skywalk':'sky','Platform 1':'p1','Platform 1A & 2':'p1a2','Platform 3 & 4':'p34','Platform 5 & 6':'p56','Ticketing hall':'hall'};
 const LEVELS=[
@@ -1116,7 +1172,7 @@ function openBrief(i){if(!lvUnlocked(i))return;briefN=i;const L=LS()[i];
  $('bl').innerHTML=L.obj.map(o=>'<div>☐ '+o.text+'</div>').join('');$('bb').textContent='Reward: '+L.badge[1]+' '+L.badge[0]+(L.tinfo?' · '+L.tinfo:'')+(!CUR&&L.time?' · ⏱ Time limit '+Math.floor(L.time/60)+':'+String(L.time%60).padStart(2,'0'):'');abBriefUI(L);setState('brief')}
 function beginLevel(){abClearObs();const n=briefN+1,L=LS()[briefN];
  LV={on:true,n,done:{},p:{},wrong:0,wallet:100,found:{},bought:false,t:0,fin:0,zn:'',c0:COINS};L.obj.forEach(o=>LV.p[o.id]=new Set());
- {const S=L.start||{x:7.5,y:.6,z:0,dir:'down'};Object.assign(pl,{x:S.x,y:S.y,z:S.z||0,zt:S.z||0,dir:S.dir||'down'})}cam=iso(pl.x,pl.y,pl.z).slice();for(const k in keys)keys[k]=0;
+ {const S=L.start||{x:12,y:1.6,z:0,dir:'down'};Object.assign(pl,{x:S.x,y:S.y,z:S.z||0,zt:S.z||0,dir:S.dir||'down'})}cam=iso(pl.x,pl.y,pl.z).slice();for(const k in keys)keys[k]=0;
  tix.s='idle';tix.sA=tix.hA=1;tix.fz=0;tix.th=0;tix.ca=0;OBJ.style.display='none';Q.length=0;TO.style.display='none';toastT=0;
  LIFT.ph=null;LIFT.t=0;LIFTW.ph=null;LIFTW.t=0;LIFTS.ph=null;LIFTS.t=0;pl.ride=0;pl.moving=false;boardReset(1);
  setState('play');
@@ -1161,7 +1217,7 @@ const PLT={1:{y0:3,y1:4.95,m:4.5,tr:0},3:{y0:9,y1:9.95,m:9.5,tr:1},4:{y0:10,y1:1
 const dkz=(x,y)=>y>=3&&y<=17.3?2:0;
 const RT={
  PLAZA:{p:[[1,-3.3],[19.6,-3.3]],w:.5},PLAZA2:{p:[[19.6,-1.5],[1,-1.5]],w:.35},
- GATE0:{p:[[2,-5.4],[2,2.6]],w:.5},GATE1:{p:[[8,-5.4],[8,2.6]],w:.5},GATE2:{p:[[17.7,-5.4],[17.7,2.4]],w:.5},GATE3:{p:[[39.4,-5.4],[39.4,2.6]],w:.1},
+ GATE0:{p:[[3.2,-5.4],[3.2,2.6]],w:.5},GATE1:{p:[[8,-5.4],[8,2.6]],w:.5},GATE2:{p:[[17.7,-5.4],[17.7,2.4]],w:.5},GATE3:{p:[[39.4,-5.4],[39.4,2.6]],w:.1},
  RUSH1:{p:[[26.4,-.4],[26.4,-3.4],[31.5,-3.4]],w:.15},RUSH2:{p:[[26.4,-.4],[26.4,-3.4],[24.2,-3.4]],w:.15},
  WEST:{p:[[1,2.5],[7.7,2.5],[7.7,.4],[11.7,.4],[11.7,2.5],[18.2,2.5],[18.2,.4],[24.8,.4],[24.8,2.5],[38.6,2.5]],w:.25},
  CENT:{p:[[21,.4],[21,16.9],[21,20.4]],w:.55,zg:dkz},
@@ -1334,7 +1390,7 @@ const DLEVELS=[
   {id:'bridge',d:'medium',text:'Race north along the Central footbridge',type:'reach',test:()=>locName(pl.x,pl.y,pl.z)==='Central footbridge'&&pl.y<=8,pos:()=>[[21,4.5,2]],hint:'The fastest route is straight north along the bridge. Dodge the cordon.'},
   {id:'pf1',d:'hard',text:'Reach Platform 1 before the train departs',type:'reach',test:onP(3,4.95),pos:()=>pl.z>1.2?[[22.6,3.6,2]]:[[28,4.3,0]],hint:'Take the east stairs by Platform 1 (top of the bridge) and step onto the platform.'}]},
 {n:5,name:'THE ULTIMATE DAILY COMMUTE',desc:'A full rush-hour journey with platform changes and maximum crowds.',badge:['Daily Commuter','🚆'],bonus:100,seq:true,time:100,lab:'TIME LEFT',tinfo:'Time limit: 100s, plus a final countdown',
- start:{x:7.7,y:.7,z:0,dir:'down'},dens:{plaza:1.4,gate:1.4,hall:1.5,west:1.4,deck:1.9,plat:1.5,east:1.4},waves:['plaza','west','cent','sky','south','east'],wint:[10,16],
+ start:{x:12,y:1.6,z:0,dir:'down'},dens:{plaza:1.4,gate:1.4,hall:1.5,west:1.4,deck:1.9,plat:1.5,east:1.4},waves:['plaza','west','cent','sky','south','east'],wint:[10,16],
  brief:'The final commute. Fight the Kurla West crowd, get to the ticket counter, climb the Central footbridge and listen: the platform will change, and then change again! Find the quickest route each time, then board before the final countdown ends.',
  fail:'The final countdown ran out and the train left. The Ultimate Daily Commute is tough. Plan your routes and go again!',
  events:[{t:0,msg:'🏁 THE ULTIMATE DAILY COMMUTE! Make your train.'},
@@ -1425,7 +1481,7 @@ function drawEld(){if(!(CUR===2&&LV.on))return;const t=performance.now(),pu=Math
 // ---- the five levels ----
 const ELEVELS=[
 {n:1,name:'A SAFE START',desc:'Enter Kurla Station and find the facilities for a comfortable journey.',badge:['Safe Starter','🛡️'],bonus:50,time:null,tinfo:'No time limit · gentle energy drain',en:{m:.5,fatal:0},
- start:{x:7.5,y:.6,z:0,dir:'down'},dens:{plaza:1.6,gate:1.5,hall:1.6,west:.9,deck:.6,plat:.45,east:.4},waves:['plaza'],wint:[28,40],
+ start:{x:12,y:1.6,z:0,dir:'down'},dens:{plaza:1.6,gate:1.5,hall:1.6,west:.9,deck:.6,plat:.45,east:.4},waves:['plaza'],wint:[28,40],
  brief:'Welcome to Kurla West. Walking far or pushing through crowds is tiring, so your goal is a calm, comfortable start. Find the notice board, get your ticket, take the easiest way towards the platforms and settle in at the waiting area. Watch the crowd meter and keep to the quieter spots. Tasks can be done in any order, and the waiting area comes last.',
  fail:'',
  events:[{t:.4,msg:'🛡 Take your time. Watch the crowd meter and keep to the calmer areas.'},{t:5,run:()=>jam(11,-3.9,11,-1.2,14,0,1),msg:'Commuters are bunched up in the plaza. Slip through the gap or wait for it to clear.'}],
@@ -1448,7 +1504,7 @@ const ELEVELS=[
   {id:'level',d:'medium',text:'Arrive on the footbridge level by lift',type:'reach',test:()=>pl.z>1.2&&!LIFT.ph&&LV.lifts>0,pos:()=>[[21.3,17.1,2]],hint:'Wait for the lift doors to open, then step out onto the Central footbridge.'},
   {id:'plat',d:'hard',text:'Continue to your platform: Platform 3 & 4',type:'reach',test:onP(9,10.95),pos:()=>pl.z>1.2?[[22.6,9.6,2]]:[[27,9.6,0]],hint:'Walk north along the bridge (look for gaps in the crowd) and take the short east staircase at Platforms 3 & 4. Rest on a bench if you need to.'}]},
 {n:3,name:'REST AND RECHARGE',desc:'Complete a journey while managing your energy and comfort.',badge:['Energy Saver','🔋'],bonus:70,time:null,tinfo:'Energy must stay above zero',en:{m:.85,fatal:1},
- start:{x:7.5,y:.6,z:0,dir:'down'},dens:{plaza:1.2,gate:1.1,hall:1.2,west:1.1,deck:1.4,deckC:1.4,deckS:1.4,plat:.9,east:.6},waves:['plaza','west','cent'],wint:[16,24],
+ start:{x:12,y:1.6,z:0,dir:'down'},dens:{plaza:1.2,gate:1.1,hall:1.2,west:1.1,deck:1.4,deckC:1.4,deckS:1.4,plat:.9,east:.6},waves:['plaza','west','cent'],wint:[16,24],
  brief:'Today every step costs energy: walking drains the bar, stairs and crowds drain it faster, and when it runs low you slow down. Sit on a bench (E) or sip chai at the tea shop to recharge. Buy your ticket, find the tea shop, explore, find somewhere to rest and reach Platform 5 & 6 before the bar hits zero. Avoid detours!',
  failT:'OUT OF ENERGY',fail:'You ran out of energy before reaching the platform. Next time sit on a bench or sip some chai earlier, and avoid crowded stairs and detours.',
  events:[{t:.4,msg:'🔋 Watch your energy bar. Rest on benches and sip chai to recharge.'},{t:6,run:()=>jam(12.5,-3.9,12.5,-1.2,12,0,1)}],
@@ -1459,7 +1515,7 @@ const ELEVELS=[
   {id:'rest',d:'medium',text:'Find a bench and take a rest',type:'ips',keys:['rest'],hint:'Benches (marked REST) are on the platforms. The nearest is on Platform 1. Press E to sit.'},
   {id:'plat',d:'hard',after:true,text:'Reach your platform: Platform 5 & 6',type:'reach',test:onP(12,13.95),pos:()=>pl.z>1.2?[[22.6,12.6,2]]:[[27,12.6,0]],hint:'Climb the Central footbridge stairs (east of the chai shop), walk south and take the east stairs at Platforms 5 & 6.'}]},
 {n:4,name:'THE EASY ROUTE',desc:'Cross from Kurla West to Kurla East by the route that takes the least effort.',badge:['Smart Navigator','🧭'],bonus:80,seq:true,time:null,tinfo:'Compare routes with the Route Finder (R)',en:{m:.8,fatal:1},
- start:{x:7.5,y:.6,z:0,dir:'down'},dens:{plaza:.6,gate:.6,hall:.6,west:1,deck:1,deckC:2.4,deckS:.35,plat:.7,east:.5},waves:['cent','west','cent'],wint:[14,22],
+ start:{x:12,y:1.6,z:0,dir:'down'},dens:{plaza:.6,gate:.6,hall:.6,west:1,deck:1,deckC:2.4,deckS:.35,plat:.7,east:.5},waves:['cent','west','cent'],wint:[14,22],
  brief:'Three ways lead from Kurla West to Kurla East. Walk to the junction on the forecourt and the Route Finder will show each route\'s distance, stairs, lift and crowd. Pick the one that takes the least effort, not the shortest, then follow the dashed line to Kurla East without taking the stairs down.',
  failT:'OUT OF ENERGY',fail:'The stairs and crowds wore you out before you reached Kurla East. Try a route that uses the lift and avoids the packed Central footbridge.',
  events:[{t:.4,msg:'🧭 Three ways across. The shortest is not always the easiest. Walk to the junction and compare.'},{t:3,run:()=>jam(20.3,9,21.7,9,45,2,.8)}],
@@ -1470,7 +1526,7 @@ const ELEVELS=[
   {id:'lift',d:'medium',text:'Locate the lift and ride it down',type:'ips',keys:['lift'],hint:'The lift doors are at the Kurla East end of the Central footbridge, by the skywalk. Press E. If you came down the stairs, the lift is on the Kurla East forecourt.'},
   {id:'east',d:'hard',text:'Reach Kurla East by the lift route',type:'reach',test:()=>LV.lifts>0&&pl.z<1&&!LIFT.ph&&locName(pl.x,pl.y,pl.z)==='Kurla East',pos:()=>pl.z>1.2?[[21.3,17.1,2]]:[[23,18.9,0]],hint:'Step out of the lift on the Kurla East forecourt.'}]},
 {n:5,name:'THE INDEPENDENT JOURNEY',desc:'Complete an entire journey through Kurla Station safely and independently.',badge:['Independent Traveller','🌟'],bonus:100,seq:true,time:null,tinfo:'Energy must stay above zero',en:{m:.8,fatal:1},
- start:{x:7.5,y:.6,z:0,dir:'down'},dens:{plaza:1.4,gate:1.3,hall:1.5,west:1.2,deck:1.5,deckC:2.3,deckS:.5,plat:1,east:.8},waves:['plaza','cent','west','cent','east'],wint:[12,18],
+ start:{x:12,y:1.6,z:0,dir:'down'},dens:{plaza:1.4,gate:1.3,hall:1.5,west:1.2,deck:1.5,deckC:2.3,deckS:.5,plat:1,east:.8},waves:['plaza','cent','west','cent','east'],wint:[12,18],
  brief:'The final journey, all on your own. Buy your ticket, plan the easiest route, use the lift instead of stairs, find the washroom at Kurla East, then follow the station signs back to Platform 5 & 6 and board your train. Crowds are heavy and the distances long, so manage your energy: rest on benches and sip chai whenever you need to.',
  failT:'OUT OF ENERGY',fail:'Your energy ran out before the journey was complete. Rest more often, take the lift and avoid the crowded Central bridge.',
  events:[{t:.4,msg:'🌟 THE INDEPENDENT JOURNEY. Take it at your own pace.'},{t:5,run:()=>jam(12.5,-3.9,12.5,-1.2,12,0,1)},{t:35,run:()=>jam(20.3,9,21.7,9,30,2,.8)}],
@@ -1945,13 +2001,13 @@ function drawAcc(){if(!(CUR===4&&LV.on))return;const t=performance.now(),pu=Math
 const onPf1=()=>pl.z<1&&kindAt(pl.x,pl.y)===2&&pl.y<5;
 const ALEVELS=[
 {n:1,name:'A SAFE START',desc:'Arrive at Kurla West and find a clear, safe way into the station.',badge:['Safe Starter','🛡️'],bonus:50,time:null,tinfo:'No time limit · choose your own route',
- start:{x:7.5,y:.6,z:0,dir:'down'},dens:{plaza:.8,gate:.8,hall:.9,west:.9,deck:.5,plat:.5,east:.4},waves:['plaza'],wint:[30,42],dest:'Platform 1 · waiting area',
+ start:{x:12,y:1.6,z:0,dir:'down'},dens:{plaza:.8,gate:.8,hall:.9,west:.9,deck:.5,plat:.5,east:.4},waves:['plaza'],wint:[30,42],dest:'Platform 1 · waiting area',
  notice:'📋 NOTICE BOARD: Platform 1 · trains towards CST ←  |  Platforms 1A & 2, 3 & 4 and 5 & 6 are reached by footbridge  |  Mind the gap. Your platform today: PLATFORM 1.',
  obs:[{x:7,y:2,t:'luggage'},{x:11,y:1,t:'wet'},{x:19,y:2,t:'cart'}],okRoute:r=>r.crowd!=='HIGH',
  routes:[
-  {k:'A',name:'ALONG THE SHOP FRONTS',desc:'East along the forecourt past the chai shop, then down onto Platform 1.',steps:0,ramp:0,lift:0,wide:0,wp:[[7.5,.6,0],[8.5,2.6,0],[14.5,2.6,0],[16.5,3.6,0],[15,4.5,0]]},
-  {k:'B',name:'DIRECT SOUTH GAP',desc:'Straight south from the entrance onto the north lane of Platform 1, then along to the waiting area.',steps:0,ramp:0,lift:0,wide:1,wp:[[7.5,.6,0],[11.5,1.6,0],[11.4,3.6,0],[13,4.4,0],[15,4.5,0]]},
-  {k:'C',name:'THE LONG WAY ROUND (EAST GAP)',desc:'East past the bridge stairs, then back west along Platform 1. Longer, away from the shops.',steps:0,ramp:0,lift:0,wide:0,wp:[[7.5,.6,0],[18.6,1.4,0],[18.6,3.8,0],[15,4.5,0]]}],
+  {k:'A',name:'ALONG THE SHOP FRONTS',desc:'East along the forecourt past the chai shop, then down onto Platform 1.',steps:0,ramp:0,lift:0,wide:0,wp:[[12,1.6,0],[14.5,2.6,0],[16.5,3.6,0],[15,4.5,0]]},
+  {k:'B',name:'DIRECT SOUTH GAP',desc:'Straight south from the entrance onto the north lane of Platform 1, then along to the waiting area.',steps:0,ramp:0,lift:0,wide:1,wp:[[12,1.6,0],[11.5,1.6,0],[11.4,3.6,0],[13,4.4,0],[15,4.5,0]]},
+  {k:'C',name:'THE LONG WAY ROUND (EAST GAP)',desc:'East past the bridge stairs, then back west along Platform 1. Longer, away from the shops.',steps:0,ramp:0,lift:0,wide:0,wp:[[12,1.6,0],[18.6,1.4,0],[18.6,3.8,0],[15,4.5,0]]}],
  brief:'You arrive at Kurla West, ready to find your own way. Find the notice board, read the CST and Platform 1 signs, locate the ticket counter, then use the Route Finder to pick a clear, less crowded path to Platform 1 and settle at the waiting area. Obstacles are marked with a warning sign before you reach them. Signs light up when you get close.',
  events:[{t:.5,msg:'🛡 Take your time. Obstacles are marked with ⚠ before you reach them.'}],
  obj:[{id:'start',text:'Start at Kurla West',type:'auto',hint:''},
@@ -1961,8 +2017,8 @@ const ALEVELS=[
   {id:'path',d:'medium',rt:1,text:'Choose a clear, less crowded path to Platform 1',type:'event',hint:'Press R (or tap 🧭 Routes) and pick a route that is not marked HIGH crowd.'},
   {id:'wait',d:'easy',after:true,text:'Reach the waiting area on Platform 1',type:'reach',lbl:'WAITING AREA',test:at(15,4.5,0,2.2),pos:()=>[[15,4.5,0]],hint:'Follow your route to the bench area on Platform 1 and stand beside it.'}]},
 {n:2,name:'FIND THE EASIER ROUTE',desc:'Compare routes between Kurla West and Kurla East and choose the one that suits you.',badge:['Route Finder','🧭'],bonus:60,time:null,tinfo:'No time limit · points for a suitable route, not for speed',
- start:{x:7.5,y:.6,z:0,dir:'down'},dens:{plaza:.4,gate:.5,hall:.5,west:1,deck:1,deckC:1.7,deckS:.5,plat:.6,east:.6},waves:['cent','west'],wint:[22,34],dest:'Kurla East',
- obs:[{x:12,y:2,t:'cone'},{x:29,y:19,t:'luggage'}],routes:WE_ROUTES,
+ start:{x:12,y:1.6,z:0,dir:'down'},dens:{plaza:.4,gate:.5,hall:.5,west:1,deck:1,deckC:1.7,deckS:.5,plat:.6,east:.6},waves:['cent','west'],wint:[22,34],dest:'Kurla East',
+ obs:[{x:16,y:2,t:'cone'},{x:29,y:19,t:'luggage'}],routes:WE_ROUTES,
  brief:'You need to get from Kurla West to Kurla East. Find both footbridge entrances, then compare the routes in the Route Finder: stairs, the simulated ramp lanes, the lift and the live crowd are all shown. Pick the route that suits your needs. You earn route points for a safe, suitable choice, not for speed. If a route gets blocked, pick another.',
  events:[{t:1.2,run:()=>abOpen()},{t:40,run:()=>abBlock(['A','C'],40),msg:'⛔ The Central footbridge is temporarily blocked by a crowd. Open the Route Finder and take the South bridge route.',pa:1}],
  obj:[{id:'start',text:'Start at Kurla West',type:'auto',hint:''},
@@ -1988,7 +2044,7 @@ const ALEVELS=[
   {id:'sign',d:'medium',text:'Follow the signs: read the Platform 1 sign',type:'ips',keys:['pf1'],hint:'The PF 1 sign is on Platform 1, south of the forecourt. Press E at it.'},
   {id:'dest',d:'hard',after:true,text:'Reach Platform 1 safely',type:'reach',lbl:'PLATFORM 1',test:()=>LV.done.sign&&onPf1(),pos:()=>[[16,3.9,0]],hint:'Step onto Platform 1 after reading the sign.'}]},
 {n:4,name:'EVERY FACILITY MATTERS',desc:'Complete a journey that visits several important places.',badge:['Facility Finder','🗺️'],bonus:80,time:null,tinfo:'Checklist in any order · step-free alternatives marked',
- start:{x:7.5,y:.6,z:0,dir:'down'},dens:{plaza:.9,gate:.9,hall:1,west:1,deck:1,deckC:1.5,deckS:.5,plat:.7,east:.7},waves:['cent','east','west'],wint:[24,36],dest:'Checklist, then Platform 1',
+ start:{x:12,y:1.6,z:0,dir:'down'},dens:{plaza:.9,gate:.9,hall:1,west:1,deck:1,deckC:1.5,deckS:.5,plat:.7,east:.7},waves:['cent','east','west'],wint:[24,36],dest:'Checklist, then Platform 1',
  obs:[{x:16,y:2,t:'luggage'},{x:30,y:19,t:'cone'}],routes:WE_ROUTES,
  brief:'Your journey today has several stops: the ticket counter, the lift to Kurla East, the washroom there, the Platform 1 sign and finally the waiting area on Platform 1. Do the checklist in any order. Everything can be reached without steps. If the Central footbridge gets blocked, the Route Finder shows another way.',
  events:[{t:.5,msg:'✅ Work through the checklist in any order. A step-free way exists for every stop.'},{t:50,run:()=>abBlock(['A','C'],40),msg:'⛔ The Central footbridge is blocked for a while. Use the South bridge and skywalk instead (Route Finder).',pa:1}],
@@ -1999,13 +2055,13 @@ const ALEVELS=[
   {id:'sign',d:'easy',text:'Find the Platform 1 sign',type:'ips',keys:['pf1'],hint:'Return to the West side (lift up, bridge, ramp lane down) and find the PF 1 sign on Platform 1.'},
   {id:'plat',d:'hard',after:true,text:'Reach your final destination: the waiting area on Platform 1',type:'reach',lbl:'WAITING AREA',test:()=>LV.done.sign&&at(15,4.5,0,2.2)(),pos:()=>(pl.z>1.2||pl.y>16.3)?abHop('W'):[[15,4.5,0]],hint:'Walk to the bench area on Platform 1.'}]},
 {n:5,name:'THE INDEPENDENT JOURNEY',desc:'Plan and complete a full journey across Kurla Station, your way.',badge:['Independent Traveller','🌟'],bonus:100,time:null,pace:360,tinfo:'Optional pace goal · route choice is yours',
- start:{x:7.5,y:.6,z:0,dir:'down'},dens:{plaza:1.5,gate:1.4,hall:1.5,west:1.3,deck:1.3,deckC:2,deckS:.6,plat:1,east:.9},waves:['plaza','cent','west','east'],wint:[14,22],
+ start:{x:12,y:1.6,z:0,dir:'down'},dens:{plaza:1.5,gate:1.4,hall:1.5,west:1.3,deck:1.3,deckC:2,deckS:.6,plat:1,east:.9},waves:['plaza','cent','west','east'],wint:[14,22],
  destf:()=>LV.done.notice?'Platform 1 → CST':'Check the notice board',
  notice:'📋 NOTICE BOARD · YOUR JOURNEY: Platform 1 · train towards CST. Buy a ticket at the ticketing hall (north) or the Kurla East ticket window, then make your way to Platform 1.',
- obs:[{x:7,y:2,t:'luggage'},{x:13,y:-3,t:'cart'},{x:12,y:2,t:'cone'},{x:29,y:19,t:'wet'}],okRoute:r=>r.steps===0,
+ obs:[{x:7,y:2,t:'luggage'},{x:13,y:-3,t:'cart'},{x:16,y:2,t:'cone'},{x:29,y:19,t:'wet'}],okRoute:r=>r.steps===0,
  routes:[
-  {k:'A',name:'TICKET HALL VIA THE PLAZA',desc:'North through the plaza to the ticket hall counters, then back to Platform 1. Short and step-free, but busy.',steps:0,ramp:0,lift:0,wide:0,wp:[[7.5,.6,0],[11,-1.4,0],[20.4,-1.4,0],[24,-3.3,HH],[30.5,-3.3,HH],[24,-3.3,HH],[20.4,-1.4,0],[16,1.5,0],[15,3.6,0]]},
-  {k:'B',name:'TICKET HALL VIA THE ROAD EDGE',desc:'Along the station road to the hall (usually calmer), then back to Platform 1.',steps:0,ramp:0,lift:0,wide:1,wp:[[7.5,.6,0],[9,-4.8,0],[20.4,-4.8,0],[24,-3.6,HH],[30.5,-3.3,HH],[24,-3.3,HH],[20.4,-1.4,0],[16,1.5,0],[15,3.6,0]]},
+  {k:'A',name:'TICKET HALL VIA THE PLAZA',desc:'North through the plaza to the ticket hall counters, then back to Platform 1. Short and step-free, but busy.',steps:0,ramp:0,lift:0,wide:0,wp:[[12,1.6,0],[11,-1.4,0],[20.4,-1.4,0],[24,-3.3,HH],[30.5,-3.3,HH],[24,-3.3,HH],[20.4,-1.4,0],[16,1.5,0],[15,3.6,0]]},
+  {k:'B',name:'TICKET HALL VIA THE ROAD EDGE',desc:'Along the station road to the hall (usually calmer), then back to Platform 1.',steps:0,ramp:0,lift:0,wide:1,wp:[[12,1.6,0],[9,-4.8,0],[20.4,-4.8,0],[24,-3.6,HH],[30.5,-3.3,HH],[24,-3.3,HH],[20.4,-1.4,0],[16,1.5,0],[15,3.6,0]]},
   {k:'C',name:'EAST TICKET WINDOW · SOUTH BRIDGE + LIFT',desc:'Lift up to the South bridge, the skywalk and the lift to the Kurla East ticket window, then back the same way. Long and quiet.',steps:0,ramp:0,lift:2,wide:1,wp:[[10,.3,0],[10,3.6,2],[10,16.9,2],[19.6,16.9,2],[21.3,17.1,2],[23,18.9,0],[26.5,19.7,0],[23,18.9,0],[21.3,17.1,2],[19.6,16.9,2],[10,16.9,2],[10,3.6,2],[10,.3,0],[15,3.6,0]]},
   {k:'D',name:'EAST TICKET WINDOW · CENTRAL BRIDGE + STEPS',desc:'Ramp lane up the Central bridge, steps down to Kurla East and the ticket window, then back up the steps. Uses steps twice.',steps:2,ramp:2,lift:0,wide:0,wp:[[15.5,3.6,0],[18.6,3.6,0],[18.6,.7,0],[21,.7,0],[21,3.6,2],[21,17.6,2],[21,20.4,0],[26.5,19.7,0],[21,20.4,0],[21,17.6,2],[21,3.6,2],[18.6,.7,0],[15,3.6,0]]}],
  brief:'The final journey, entirely your own. Check the notice board for your destination, plan a step-free route in the Route Finder, buy your ticket (at the hall in the plaza or at the Kurla East window), then work your way through the busy station to Platform 1. You choose the route that suits your needs. A pace goal runs in the corner, but it is optional and never ends the level. Finish for the INDEPENDENT TRAVELLER badge and a full journey summary.',
@@ -2103,11 +2159,22 @@ $('mis').title='Tap to fold / unfold';$('mis').addEventListener('click',function
  addEventListener('keydown',e=>{const a=document.activeElement;if(a&&a.getAttribute&&a.getAttribute('role')==='button'&&a.tagName==='DIV'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();a.click()}},true);
 })();
 
+// ---- controls: WASD keys or on-screen joystick (laptop). Asked once, remembered, changeable from the pause menu ----
+const CTL_KEY='kurla_controls_v1';let JOY=false,ctlCb=null,ctlPref=null;
+try{ctlPref=localStorage.getItem(CTL_KEY)}catch(e){}
+function applyCtl(j){JOY=!TOUCH&&!!j;document.documentElement.classList.toggle('joy',JOY);$('pctl').textContent=JOY?'🕹 CONTROLS: JOYSTICK':'⌨ CONTROLS: WASD';for(const k in keys)keys[k]=0;$('knob').style.transform=''}
+function saveCtl(j){ctlPref=j?'joy':'wasd';try{localStorage.setItem(CTL_KEY,ctlPref)}catch(e){}applyCtl(j)}
+function askCtl(cb){if(TOUCH||ctlPref){cb();return}ctlCb=cb;$('ctl').style.display='flex';$('c-wasd').focus()}
+function pickCtl(j){if($('ctl').style.display!=='flex')return;saveCtl(j);$('ctl').style.display='none';const cb=ctlCb;ctlCb=null;if(cb)cb()}
+$('c-wasd').onclick=()=>pickCtl(false);$('c-joy').onclick=()=>pickCtl(true);
+addEventListener('keydown',e=>{if($('ctl').style.display==='flex'){if(e.key==='1')pickCtl(false);else if(e.key==='2')pickCtl(true)}});
+$('pctl').onclick=e=>{e.stopPropagation();saveCtl(!JOY)};
+if(TOUCH)$('pctl').style.display='none';applyCtl(ctlPref==='joy');
 // ---- title (5s) -> intro -> tutorial / character select ----
 (function(){let t=setTimeout(toIntro,5000);function toIntro(){clearTimeout(t);if(state==='title')setState('intro')}
  $('title').addEventListener('click',toIntro);
- $('i-tut').onclick=()=>{if(state==='intro')setState('menu')};
- $('i-pick').onclick=()=>{if(state==='intro')setState('pick')};
+ $('i-tut').onclick=()=>{if(state==='intro')askCtl(()=>{if(state==='intro')setState('menu')})};
+ $('i-pick').onclick=()=>{if(state==='intro')askCtl(()=>{if(state==='intro')setState('pick')})};
 })();
 
 // ---- title screen train: side view, same colours and details as the in-game rolling stock ----
